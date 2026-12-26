@@ -4,7 +4,7 @@ A small React + Spring Boot product-prefix search app. The API performs filterin
 
 ## Run locally
 
-Requirements: Java 8+, Maven 3.5+, Node.js 20+, npm, and Docker Desktop.
+Requirements: JDK 8+ (a JRE alone is not enough), Maven 3.5+, Node.js 20+, npm, and Docker Desktop.
 
 1. Start MongoDB: `docker compose up -d`
 2. Start the API: `cd backend; mvn spring-boot:run`
