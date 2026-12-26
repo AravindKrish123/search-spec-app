@@ -11,7 +11,7 @@ Requirements: Java 8+, Maven 3.5+, Node.js 20+, npm, and Docker Desktop.
 3. In another terminal, start the UI: `cd frontend; npm install; npm run dev`
 4. Open the Vite URL (normally `http://localhost:5173`).
 
-The API listens on port 8080. The Vite development server proxies `/api` to it. On first startup, the API creates indexes and seeds 50,000 deterministic generated products plus the seven acceptance fixtures. The API rejects a partially populated database rather than silently mixing datasets.
+The API listens on port 8080. The Vite development server proxies `/api` to it. On first startup, the API creates indexes and seeds 50,000 deterministic generated products plus the seven acceptance fixtures. Wait until `Started SearchHubApplication` appears in the backend terminal before opening the UI; the API starts accepting HTTP requests while the initial seed is still running. The API rejects a partially populated database rather than silently mixing datasets.
 
 Example request:
 
@@ -38,7 +38,25 @@ npm test
 npm run build
 ```
 
-For a local performance sample after starting MongoDB and the API, run `powershell -ExecutionPolicy Bypass -File .\scripts\benchmark.ps1`. It warms the endpoint, then reports p50, p95, and max for 60 sequential broad searches. Record machine details and inspect the query plan before treating timings as comparable. A real MongoDB run is required for explain-plan evidence; unit tests do not claim to prove database execution behavior.
+For a local performance sample after starting MongoDB and the API, run `powershell -ExecutionPolicy Bypass -File .\scripts\benchmark.ps1`. It warms the endpoint, then reports p50, p95, and max for 60 sequential broad searches.
+
+### Local measurement
+
+Measured 2026-12-26 on Windows, Intel Core i3-1115G4 @ 3.00 GHz, 7.8 GB RAM, MongoDB 7.0.50, and the 50,007-document seed:
+
+| Requests | p50 | p95 | max |
+| --- | ---: | ---: | ---: |
+| 60 (after 5 warmups) | 50.4 ms | 76.7 ms | 107.6 ms |
+
+These are warmed, sequential local HTTP timings and include the exact-count query. They are diagnostic, not a hardware-independent performance guarantee.
+
+MongoDB `explain("executionStats")` evidence:
+
+- Broad active-page query chose `active_name_id`; it examined 20 keys and 20 documents to return 20 sorted results (3 ms in that explain run).
+- Exact count used `COUNT_SCAN` on `active_name_id`; it examined 42,864 keys for 42,863 active products and fetched no documents (118 ms in that explain run). Exact totals are a deliberate cost of the response contract.
+- `alpha` + `TOOLS`, page size 2, chose `active_category_name_id`; it examined 2 keys and 2 documents (6 ms in that explain run).
+
+Explain timings are single-run diagnostics and can differ from the warmed HTTP sample.
 
 ## AI use and verification
 
