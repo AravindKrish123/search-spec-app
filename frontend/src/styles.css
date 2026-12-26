@@ -1,0 +1,63 @@
+:root {
+  color: #202b3c;
+  background: #f6f7f9;
+  font-synthesis: none;
+}
+
+body {
+  min-width: 320px;
+  background: #f6f7f9;
+  color: #202b3c;
+}
+
+.catalog-shell {
+  max-width: 1040px;
+}
+
+.eyebrow {
+  color: #536f8c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.search-panel,
+.results-card,
+.empty-state {
+  border-radius: 0.85rem;
+}
+
+.form-control,
+.form-select {
+  border-color: #d7dde5;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #527ba5;
+  box-shadow: 0 0 0 0.2rem rgb(82 123 165 / 18%);
+}
+
+.table thead th {
+  background: #f2f5f8;
+  color: #536174;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.category-pill {
+  display: inline-block;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: #edf2f7;
+  color: #40566f;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.btn-outline-secondary {
+  border-color: #c9d1db;
+  color: #35485e;
+}
